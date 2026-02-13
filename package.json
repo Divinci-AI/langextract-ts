@@ -1,0 +1,100 @@
+{
+  "name": "langextract-ts",
+  "version": "0.1.0",
+  "description": "TypeScript port of Google's LangExtract — structured information extraction from text using LLMs with source grounding",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./providers/gemini": {
+      "import": {
+        "types": "./dist/providers/gemini.d.ts",
+        "default": "./dist/providers/gemini.js"
+      },
+      "require": {
+        "types": "./dist/providers/gemini.d.cts",
+        "default": "./dist/providers/gemini.cjs"
+      }
+    },
+    "./providers/cloudflare": {
+      "import": {
+        "types": "./dist/providers/cloudflare.d.ts",
+        "default": "./dist/providers/cloudflare.js"
+      },
+      "require": {
+        "types": "./dist/providers/cloudflare.d.cts",
+        "default": "./dist/providers/cloudflare.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint src/ tests/",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "zod": "^3.23.0"
+  },
+  "optionalDependencies": {
+    "js-yaml": "^4.1.0"
+  },
+  "peerDependencies": {
+    "@google/genai": ">=1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@google/genai": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@google/genai": "^1.0.0",
+    "@types/js-yaml": "^4.0.0",
+    "eslint": "^9.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Divinci-AI/langextract-ts.git"
+  },
+  "keywords": [
+    "langextract",
+    "extraction",
+    "nlp",
+    "llm",
+    "rag",
+    "chunking",
+    "tokenizer",
+    "structured-extraction",
+    "source-grounding",
+    "gemini",
+    "cloudflare-workers-ai"
+  ],
+  "author": "Divinci AI",
+  "homepage": "https://github.com/Divinci-AI/langextract-ts#readme"
+}
